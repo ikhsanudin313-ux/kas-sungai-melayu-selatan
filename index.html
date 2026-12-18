@@ -5,19 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#005c55">
 <meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kas SMS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Kas Sungai Melayu Selatan</title>
-<link rel="stylesheet" href="css/style.css?v=1.0.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preload" href="css/style.min.css?v=4f0ffb4c" as="style">
+<link rel="preload" href="js/app.min.js?v=4f0ffb4c" as="script">
+<script>try{document.documentElement.setAttribute('data-tema',localStorage.getItem('kas_tema')||'terang')}catch(e){}</script>
+<style>html{background:#f8f9ff}html[data-tema=gelap]{background:#0c1a1f}#awal{position:fixed;inset:0;display:grid;place-items:center;font:600 15px system-ui,sans-serif;color:#005c55}html[data-tema=gelap] #awal{color:#a3faef}#awal div{text-align:center}#awal i{display:block;width:64px;height:64px;margin:0 auto 14px;border-radius:18px;background:#005c55 url(icons/favicon.png) center/60% no-repeat;animation:dn 1.2s ease-in-out infinite}@keyframes dn{50%{transform:scale(.92);opacity:.7}}</style>
+<link rel="stylesheet" href="css/style.min.css?v=4f0ffb4c">
+<script src="js/config.js?v=4f0ffb4c"></script>
+<script>try{var u=window.APP_CONFIG&&APP_CONFIG.GAS_URL;if(u&&!/GANTI|XXXX/.test(u)){fetch(u+'?w=awal',{mode:'no-cors'}).catch(function(){})}}catch(e){}</script>
+<script defer src="js/app.min.js?v=4f0ffb4c"></script>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><div id="awal"><div><i></i>Kas Sungai Melayu Selatan</div></div></div>
 <noscript>Aplikasi ini memerlukan JavaScript.</noscript>
-<script src="js/config.js?v=1.0.0"></script>
-<script src="js/ikon.js?v=1.0.0"></script>
-<script src="js/api.js?v=1.0.0"></script>
-<script src="js/ui.js?v=1.0.0"></script>
-<script src="js/app.js?v=1.0.0"></script>
-<script src="js/pages1.js?v=1.0.0"></script>
-<script src="js/pages2.js?v=1.0.0"></script>
-<script src="js/pages3.js?v=1.0.0"></script>
 </body>
 </html>

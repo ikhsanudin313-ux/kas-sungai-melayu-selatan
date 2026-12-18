@@ -1,16 +1,16 @@
 # Panduan Pasang — Catatan Kas Sungai Melayu Selatan
 
-Aplikasi terdiri dari dua bagian: **backend** (Google Apps Script, 5 berkas) dan **frontend** (halaman web di GitHub Pages, isi ZIP ini). Waktu pengerjaan sekitar 25 menit di laptop.
+Aplikasi terdiri dari dua bagian: **backend** (Google Apps Script, 6 berkas) dan **frontend** (halaman web di GitHub Pages, isi ZIP ini). Waktu pengerjaan sekitar 25 menit di laptop.
 
 ## A. Backend (Google Apps Script)
 
 1. Masuk ke akun Google yang akan menjadi pemilik data. Buka https://script.google.com/home/projects/create.
 2. Ganti nama proyek menjadi **Kas Sungai Melayu Selatan Backend**.
 3. Klik ikon roda gigi **Setelan proyek** → centang **Tampilkan file manifes "appsscript.json" di editor**.
-4. Tempel lima berkas yang dikirim terpisah di chat:
+4. Tempel enam berkas yang dikirim terpisah di chat:
    - `appsscript.json` → buka berkas yang sudah ada, ganti seluruh isinya.
    - `Config.gs` → ubah nama `Kode.gs` bawaan menjadi `Config`, ganti isinya.
-   - `Core.gs`, `Logika.gs`, `Sistem.gs` → tombol **+** → **Skrip**, beri nama persis (tanpa `.gs`), tempel isinya.
+   - `Core.gs`, `Logika.gs`, `Impor.gs`, `Sistem.gs` → tombol **+** → **Skrip**, beri nama persis (tanpa `.gs`), tempel isinya.
    - Tiap berkas: Ctrl+A, Ctrl+V, Ctrl+S.
 5. Buka `Sistem.gs`, pilih fungsi **setupAppEnvironment** → **Jalankan**. Izinkan akses (Lanjutan → Buka … (tidak aman) → Izinkan). Fungsi ini hanya perlu sekali dan aman diulang.
 6. Di **Log eksekusi**, **catat PIN admin 6 digit** (hanya tampil sekali). Username: `admin`.
@@ -54,7 +54,25 @@ Aplikasi terdiri dari dua bagian: **backend** (Google Apps Script, 5 berkas) dan
 | KU Kelompok | Input transaksi + bukti, lihat daftar & laporan; tidak bisa hapus/kelola pengguna |
 | Pengurus Masjid | Hanya melihat dashboard, transaksi, laporan (PDF/Excel) |
 
-## D. Keamanan & perawatan
+## D. Impor data dari spreadsheet lain (khusus Pengurus)
+
+Menu **Impor Data** menambahkan catatan lama (mis. buku kas di Google Sheets atau Excel) ke aplikasi.
+
+1. **Google Sheets:** tempel tautan/ID spreadsheet lalu klik **Baca**. Spreadsheet harus bisa dibuka oleh akun Google pemilik aplikasi (cukup akses *Lihat*). Isi tidak pernah diubah.
+2. **Excel / berkas lain:** simpan sebagai **CSV** (Excel: *Simpan Sebagai → CSV*), lalu pilih tab **Berkas CSV**.
+3. Judul kolom dikenali otomatis (Tanggal, Keterangan/Uraian, Masuk, Keluar, atau Nominal + Jenis). Periksa pemetaan; ubah lewat pilihan bila salah.
+4. Lihat ringkasan **Akan ditambahkan / Sudah ada / Tidak valid**, lalu klik **Impor**. Mengulang impor yang sama tidak membuat data ganda. Baris tidak valid (tanggal rusak, nominal kosong) dilewati dan dilaporkan.
+5. Maksimal 5.000 baris sekali impor; pecah per tahun bila lebih. Hasil tercatat di menu **Log**.
+
+## E. Pasang di HP (tanpa Play Store)
+
+Buka alamat situs di HP:
+- **Android (Chrome):** tombol **Pasang aplikasi di HP** di halaman masuk, atau menu ⋮ → **Instal aplikasi**.
+- **iPhone (Safari):** tombol **Bagikan** → **Tambahkan ke Layar Utama**.
+
+Ikon *Kas SMS* muncul di layar HP dan terbuka layar penuh. Setelah dibuka sekali, tampilan aplikasi langsung muncul bahkan tanpa sinyal; data tetap diambil dari server saat online. Versi baru terpasang otomatis: tutup lalu buka lagi aplikasi.
+
+## F. Keamanan & perawatan
 
 - **Jangan bagikan spreadsheet database** dan jangan menambah editor proyek Apps Script sembarangan (editor bisa melihat Script Properties).
 - Semua rahasia (kunci sesi, hash PIN) tersimpan di Script Properties, bukan di kode/Sheets/frontend. Lupa PIN admin: jalankan **resetAksesAdmin** di editor, lihat log.
@@ -63,13 +81,16 @@ Aplikasi terdiri dari dua bagian: **backend** (Google Apps Script, 5 berkas) dan
 - Pemicu 5 menit (`pemicuHangat`) memanaskan cache; terpasang otomatis oleh setup. Log menumpuk? Jalankan **arsipkanLog**.
 - Ubah kode backend → **Deploy → Kelola deployment → pensil → Versi baru → Deploy** (URL tetap).
 - Ubah frontend → `git add .` → `git commit -m "ubah"` → `git push`; tekan Ctrl+Shift+R.
+- **Memperbarui dari versi sebelumnya:** (1) di Apps Script ganti isi berkas yang berubah dan tambahkan `Impor.gs`, lalu **Deploy → Kelola deployment → pensil → Versi baru → Deploy**; (2) di folder repo Anda hapus `index.html`, `css/`, `js/` lama, salin isi ZIP baru, **kembalikan isi `js/config.js` Anda** (URL `/exec`), lalu `git add .` / `git commit` / `git push`.
+- Folder `sumber/` berisi kode terbaca (tidak diperkecil). Aplikasi yang berjalan memakai `js/app.min.js` dan `css/style.min.css`.
 
-## E. Masalah umum
+## G. Masalah umum
 
 | Gejala | Solusi |
 |---|---|
 | "Konfigurasi belum lengkap" | `js/config.js` masih contoh; isi URL `/exec`, push ulang |
 | 404 di GitHub Pages | Folder salah di-`git init`; repo harus menampilkan `index.html` di root. Ulangi dari folder `kas-sungai-melayu-selatan` dengan `git push -u origin main --force` |
+| Tombol Impor/Pasang tidak muncul | Muat ulang keras (Ctrl+Shift+R); di HP tutup aplikasi lalu buka lagi agar versi baru terpakai |
 | "Server sibuk" | Otomatis diulang; tunggu beberapa detik |
 | Diblokir 5× salah PIN | Tunggu 15 menit atau Pengurus reset PIN |
 | Laporan PDF | Tombol **Unduh PDF** → pilih *Simpan sebagai PDF* di dialog cetak |
