@@ -1,4 +1,4 @@
-/* pages3.js — Kelola Pengguna, Kategori, Log Perubahan */
+/* pages3.js — Kelola Pengguna, Log Perubahan */
 (function () {
   'use strict';
   var $ = U.$, esc = U.esc, R = Router;
@@ -68,50 +68,6 @@
     ctx.div.querySelector('#ju').textContent = 'Menampilkan ' + us.length + ' pengguna';
     ctx.div.querySelector('#du').innerHTML = '<div class="lst"><div class="lh g-usr"><div>Nama</div><div>Username</div><div>Peran</div><div>Status</div><div class="r">Aksi</div></div>' +
       (us.length ? us.map(function (u, i) { var diri = u.id === S.me.id; return '<div class="lr g-usr"><div class="cl" style="display:flex;gap:12px;align-items:center"><span class="av ' + AVC[i % 3] + '">' + esc(U.inisial(u.nama)) + '</span><div style="min-width:0"><b class="t">' + esc(u.nama) + (diri ? ' <span class="small mut">(Anda)</span>' : '') + '</b><div class="small mut" style="display:none">@' + esc(u.username) + '</div></div></div><div class="cl hide-m mut">@' + esc(u.username) + '</div><div class="cl"><span class="role ' + u.role + '">' + U.roleNama[u.role] + '</span></div><div class="cl hide-m"><label class="sw"><input type="checkbox" data-tog="' + esc(u.id) + '" ' + (u.aktif ? 'checked' : '') + (diri ? ' disabled' : '') + ' aria-label="Aktif"><i></i></label></div><div class="cl r"><button class="iconbtn" data-edit="' + esc(u.id) + '" aria-label="Ubah">' + ic('pensil', 'sm') + '</button><button class="iconbtn" data-reset="' + esc(u.id) + '" aria-label="Reset PIN">' + ic('reset', 'sm') + '</button></div></div>'; }).join('') : kosong('Tidak ada pengguna yang cocok.')) + '</div>';
-  }
-
-  /* ================= KATEGORI ================= */
-  function formKat(k) {
-    var edit = !!k, jenis = k ? k.jenis : 'Masuk';
-    var mo = U.modal({ judul: edit ? 'Ubah Kategori' : 'Tambah Kategori', isi: '<form id="fk" novalidate><div class="fld"><label class="lb">Nama kategori</label><input class="inp" name="nama" maxlength="60" value="' + esc(k ? k.nama : '') + '"></div><div class="fld"><label class="lb">Jenis</label><div class="seg pri" id="sk"><button type="button" data-j="Masuk" class="' + (jenis === 'Masuk' ? 'on' : '') + '">Pemasukan / Infaq</button><button type="button" data-j="Keluar" class="' + (jenis === 'Keluar' ? 'on' : '') + '">Pengeluaran</button></div></div><p class="emsg" id="ek" hidden></p></form>', tombol: '<button class="btn" data-n>Batal</button><button class="btn pri" data-y>Simpan</button>' });
-    mo.querySelector('[data-n]').onclick = mo.tutup;
-    mo.querySelector('#sk').onclick = function (e) { var b = e.target.closest('[data-j]'); if (!b) return; jenis = b.getAttribute('data-j'); U.$$('#sk button', mo).forEach(function (x) { x.classList.toggle('on', x === b); }); };
-    var f = mo.querySelector('form'), y = mo.querySelector('[data-y]');
-    var kirim = function () {
-      var e = mo.querySelector('#ek'); e.hidden = true; U.sibuk(y, true);
-      var p = { nama: f.nama.value, jenis: jenis }; if (edit) p.id = k.id;
-      T('kategori.save', p, { sesudah: [['auth.boot', {}], ['trx.all', {}]] }).then(function () { mo.tutup(); U.toast('Kategori tersimpan', 'ok'); R.muatUlang(); }, function (er) { U.sibuk(y, false); e.hidden = false; e.textContent = er.message; });
-    };
-    y.onclick = kirim; f.onsubmit = function (e) { e.preventDefault(); kirim(); };
-  }
-  R.daftar('kategori', {
-    kerangka: 'tabel', cari: 'Cari kategori…',
-    muat: function () { return [['trx.all', {}]]; },
-    ubahCari: function (ctx) { var h = ctx.div && ctx.div.querySelector('#kk'); if (h) h.innerHTML = kolom(ctx); },
-    render: function (ctx) { return '<div class="ph"><div><h1>Kelola Kategori</h1><p>Atur kategori pemasukan, infaq, dan pengeluaran</p></div><button class="btn pri" id="tk">' + ic('tambah') + 'Tambah Kategori</button></div><div class="cg c2" id="kk">' + kolom(ctx) + '</div>'; },
-    pasang: function (ctx) {
-      var div = ctx.div; div.querySelector('#tk').onclick = function () { formKat(null); };
-      div.querySelector('#kk').onclick = function (e) {
-        var ed = e.target.closest('[data-edit]'); if (ed) { formKat(S.kategori.filter(function (k) { return k.id === ed.getAttribute('data-edit'); })[0]); return; }
-        var dl = e.target.closest('[data-del]'); if (dl) {
-          var k = S.kategori.filter(function (x) { return x.id === dl.getAttribute('data-del'); })[0];
-          U.konfirmasi('Hapus kategori?', 'Kategori <b>' + esc(k.nama) + '</b> akan dihapus.', 'Hapus', true).then(function (y) { if (y) T('kategori.hapus', { id: k.id }, { sesudah: [['auth.boot', {}]] }).then(function () { U.toast('Kategori dihapus', 'ok'); R.muatUlang(); }, function (er) { U.toast(er.message, 'err'); }); });
-        }
-      };
-      div.querySelector('#kk').onchange = function (e) {
-        var t = e.target.closest('[data-tog]'); if (!t) return; var nilai = t.checked;
-        T('kategori.toggle', { id: t.getAttribute('data-tog') }, { sesudah: [['auth.boot', {}]] }).then(function () { U.toast(nilai ? 'Kategori diaktifkan' : 'Kategori dinonaktifkan', 'ok'); R.muatUlang(); }, function (er) { t.checked = !nilai; U.toast(er.message, 'err'); });
-      };
-    }
-  });
-  function kolom(ctx) {
-    var cur = Data.ada('trx.all', {}), pakai = {}, q = (ctx.st.q || '').toLowerCase();
-    (cur ? cur.d : []).forEach(function (t) { pakai[t.kategori] = (pakai[t.kategori] || 0) + 1; });
-    return [['Masuk', 'Pemasukan & Infaq', 'in'], ['Keluar', 'Pengeluaran', 'out']].map(function (g) {
-      var ks = S.kategori.filter(function (k) { return k.jenis === g[0] && (!q || k.nama.toLowerCase().indexOf(q) >= 0); });
-      return '<div class="card flush lst"><div style="padding:18px 22px;display:flex;gap:12px;align-items:center"><span class="bub ' + g[2] + '">' + ic(g[0] === 'Masuk' ? 'bawah' : 'atas') + '</span><div><h3>' + g[1] + '</h3><div class="sub">' + ks.length + ' kategori</div></div></div>' +
-        (ks.length ? ks.map(function (k) { var n = pakai[k.nama] || 0; return '<div class="lr" style="grid-template-columns:1fr auto auto"><div class="cl"><b class="t">' + esc(k.nama) + '</b><div class="small mut">' + n + ' transaksi</div></div><label class="sw"><input type="checkbox" data-tog="' + esc(k.id) + '" ' + (k.aktif ? 'checked' : '') + ' aria-label="Aktif"><i></i></label><div class="cl r" style="white-space:nowrap"><button class="iconbtn" data-edit="' + esc(k.id) + '" aria-label="Ubah">' + ic('pensil', 'sm') + '</button><button class="iconbtn" data-del="' + esc(k.id) + '" aria-label="Hapus"' + (n ? ' disabled title="Sudah dipakai transaksi"' : '') + '>' + ic('sampah', 'sm') + '</button></div></div>'; }).join('') : kosong('Belum ada kategori.')) + '</div>';
-    }).join('');
   }
 
   /* ================= LOG ================= */

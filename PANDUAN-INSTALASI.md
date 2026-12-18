@@ -46,11 +46,11 @@ Aplikasi terdiri dari dua bagian: **backend** (Google Apps Script, 5 berkas) dan
 2. Klik avatar → **Ganti PIN** (PIN 6 digit pilihan Anda).
 3. **Kelola Pengguna** → **Pengaturan Laporan**: isi nama kelompok, alamat, nama & jabatan penandatangan.
 4. **Kelola Pengguna → Tambah Pengguna**: buat akun **KU Kelompok** dan **Pengurus Masjid** (hanya melihat). PIN otomatis tampil sekali — sampaikan langsung.
-5. **Kategori**: sesuaikan kategori bawaan.
+5. Coba **Input Transaksi** (Pemasukan / Pengeluaran, nominal, tanggal, keterangan, foto bukti opsional), lalu cek di **Laporan Harian**.
 
 | Peran | Akses |
 |---|---|
-| Pengurus | Semua, termasuk pengguna, kategori, ubah/hapus transaksi, Log |
+| Pengurus | Semua, termasuk pengguna, ubah/hapus transaksi, Log |
 | KU Kelompok | Input transaksi + bukti, lihat daftar & laporan; tidak bisa hapus/kelola pengguna |
 | Pengurus Masjid | Hanya melihat dashboard, transaksi, laporan (PDF/Excel) |
 

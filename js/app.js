@@ -34,7 +34,7 @@
       var seq = ++this.seq, st = this.st[p.id] = this.st[p.id] || {}, isi = document.getElementById('isi');
       var ctx = { id: p.id, q: p.q, st: st, seq: seq, basi: function () { return Router.seq !== seq; } };
       this.cur = { page: page, ctx: ctx };
-      if (!diam) { App.tandai(p.id); document.title = MENU[p.id][0] + ' — Kas Sungai Melayu Selatan'; App.tutupMenu(); var s = $('#cari'); if (s) { s.value = st.q || ''; s.placeholder = page.cari || 'Cari transaksi atau kategori…'; } }
+      if (!diam) { App.tandai(p.id); document.title = MENU[p.id][0] + ' — Kas Sungai Melayu Selatan'; App.tutupMenu(); var s = $('#cari'); if (s) { s.value = st.q || ''; s.placeholder = page.cari || 'Cari transaksi atau keterangan…'; } }
       var skelT = !diam ? setTimeout(function () { if (!ctx.basi() && isi) isi.innerHTML = Router.skeleton(page.kerangka); }, 90) : null;
       var daftar = page.muat ? page.muat(p.q, st) : [];
       Promise.all(daftar.map(function (x) { return Q(x[0], x[1]); })).then(function (hasil) {
@@ -91,7 +91,7 @@
       var m = S.me;
       root.innerHTML = '<div class="app"><aside class="side" id="side"><div class="brand"><div class="lg">' + ic('masjid', 'lg') + '</div><div><b>' + esc(S.namaApp) + '</b><small>Buku Kas Masjid &amp; Komunitas</small></div></div>' +
         '<nav class="nav" id="nav" aria-label="Menu utama"></nav><button class="out" id="keluar">' + ic('keluar') + '<span>Logout</span></button></aside><div class="scrim" id="scrim"></div>' +
-        '<div class="main"><header class="top"><button class="iconbtn menu" id="mbtn" aria-label="Menu">' + ic('menu') + '</button><div class="search">' + ic('cari') + '<input id="cari" class="inp" type="search" placeholder="Cari transaksi atau kategori…" autocomplete="off"></div><div class="sp"></div>' +
+        '<div class="main"><header class="top"><button class="iconbtn menu" id="mbtn" aria-label="Menu">' + ic('menu') + '</button><div class="search">' + ic('cari') + '<input id="cari" class="inp" type="search" placeholder="Cari transaksi atau keterangan…" autocomplete="off"></div><div class="sp"></div>' +
         '<button class="iconbtn" id="tema" aria-label="Ganti tema">' + ic('bulan') + '</button><button class="user" id="userb"><span class="tx"><b>' + esc(m.nama) + '</b><span class="role ' + m.role + '">' + U.roleNama[m.role] + '</span></span><span class="av">' + esc(U.inisial(m.nama)) + '</span></button></header>' +
         '<main id="isi" tabindex="-1"></main></div></div><nav class="bn" id="bn" aria-label="Navigasi bawah"></nav>';
       App.gambarNav(); App.tema(null);
