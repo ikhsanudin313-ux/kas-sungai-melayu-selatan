@@ -30,7 +30,7 @@
     'kategori.save': ['auth.boot', 'trx.all', 'log.list'], 'kategori.toggle': ['auth.boot', 'log.list'], 'kategori.hapus': ['auth.boot', 'log.list'],
     'user.save': ['user.list', 'log.list'], 'user.toggle': ['user.list', 'log.list'], 'user.resetpin': ['user.list', 'log.list'],
     'import.jalankan': ['trx.all', 'log.list'],
-    'rekap.row.save': ['rekap.get', 'trx.all', 'log.list'], 'rekap.row.hapus': ['rekap.get', 'trx.all', 'log.list'], 'rekap.salin': ['rekap.get', 'log.list'], 'rekap.kolom.save': ['rekap.get', 'log.list'], 'rekap.kolom.hapus': ['rekap.get', 'log.list'], 'rekap.setelan': ['rekap.get', 'log.list'], 'bukti.upload': [], 'laporan.email': [], 'me.ganti_pin': ['log.list'], 'profil.save': ['auth.boot', 'log.list']
+    'rekap.jamaah.tambah': ['rekap.get', 'log.list'], 'rekap.jamaah.hapus': ['rekap.get', 'log.list'], 'rekap.setoran.save': ['rekap.get', 'trx.all', 'log.list'], 'rekap.setoran.hapus': ['rekap.get', 'trx.all', 'log.list'], 'rekap.ov.save': ['rekap.get', 'log.list'], 'rekap.kolom.save': ['rekap.get', 'log.list'], 'rekap.kolom.hapus': ['rekap.get', 'log.list'], 'bukti.upload': [], 'laporan.email': [], 'me.ganti_pin': ['log.list'], 'profil.save': ['auth.boot', 'log.list']
   };
 
   var Muat = {

@@ -65,14 +65,15 @@ Menu **Impor Data** menambahkan catatan lama (mis. buku kas di Google Sheets ata
 5. Maksimal 5.000 baris sekali impor; pecah per tahun bila lebih. Hasil tercatat di menu **Log**.
 
 ## D2. Rekap Sambung (menu baru)
-Menu **Rekap Sambung** mencatat Infaq tiap jamaah per bulan lalu membaginya ke pos-pos (5% dari IR, Jatah, Jatah Pusat/Daerah/Desa, Mubalegh, Dana Kesehatan, dst.).
-1. **Pengurus** klik **Atur Kolom & Persen**: isi persen tiap kolom (semua mulai 0%, IR 5%), ganti nama, sembunyikan, atau **Tambah kolom** manual. Pilih persen dihitung dari *Jatah* (Infaq − 5% IR, bawaan) atau *Infaq penuh*.
-2. **Pengurus & KU** klik **Tambah Jamaah**: isi nama dan Infaq. Nilai tiap kolom terhitung otomatis; bila perlu isi angka manual di "Ubah nilai manual" (tampil biru).
-3. **Salin dari bulan lalu** membawa daftar nama jamaah ke bulan baru (Infaq 0).
-4. Total Infaq bulan itu **otomatis menjadi satu transaksi Pemasukan di Kas** ("Infaq Sambung ...", tanggal akhir bulan). Jangan ubah transaksi itu manual; akan ditimpa otomatis.
-5. Pengurus Masjid hanya bisa melihat. Tombol **Unduh Excel** menyimpan tabel (CSV).
+Menu **Rekap Sambung** mencatat setoran infaq jamaah per tanggal, lalu menampilkan rekap per bulan: Infaq, 5% dari IR (otomatis), Jatah (otomatis), 12 kolom pembagian (diisi manual per jamaah), dan Total per jamaah.
+1. **Pengurus & KU** klik **Kelola Jamaah**: ketik nama jamaah lalu **Tambah**. Nama inilah yang nanti dipilih di setoran.
+2. **Pengurus & KU** klik **Input Setoran**: pilih tanggal, pilih nama jamaah dari daftar, isi Infaq (Rp), lalu **Simpan**. Satu setoran = satu baris; jamaah yang sama boleh setor beberapa kali.
+3. Di tabel, tombol pensil pada baris jamaah membuka **Pembagian**: isi nominal tiap pos (kosong dianggap 0), lalu **Simpan**.
+4. **Pengurus** klik **Atur Kolom** untuk mengganti nama pos pembagian, menyembunyikan, atau menambah pos baru. Tidak ada persen.
+5. Total Infaq bulan itu **otomatis menjadi satu transaksi Pemasukan di Kas** ("Infaq Sambung ...", tanggal akhir bulan). Jangan ubah transaksi itu manual; akan ditimpa otomatis.
+6. Pengurus Masjid hanya bisa melihat. Tombol **Unduh Excel** menyimpan tabel (CSV).
 Pembagian ke pos **tidak** membuat transaksi Pengeluaran.
-Saat memperbarui: tempel `Rekap.gs` (baru) serta `Config.gs`, `Core.gs`, `Logika.gs` yang berubah, lalu Deploy → Kelola deployment → pensil → Versi baru. Tab baru terbuat otomatis, tidak perlu setup ulang.
+Saat memperbarui: tempel `Config.gs`, `Logika.gs`, dan `Rekap.gs` (versi baru), lalu Deploy → Kelola deployment → pensil → Versi baru. Tab baru (RekapJamaah, RekapSetoran) terbuat otomatis, tidak perlu setup ulang.
 
 ## E. Pasang di HP (tanpa Play Store)
 
