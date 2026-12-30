@@ -64,6 +64,16 @@ Menu **Impor Data** menambahkan catatan lama (mis. buku kas di Google Sheets ata
 4. Lihat ringkasan **Akan ditambahkan / Sudah ada / Tidak valid**, lalu klik **Impor**. Mengulang impor yang sama tidak membuat data ganda. Baris tidak valid (tanggal rusak, nominal kosong) dilewati dan dilaporkan.
 5. Maksimal 5.000 baris sekali impor; pecah per tahun bila lebih. Hasil tercatat di menu **Log**.
 
+## D2. Rekap Sambung (menu baru)
+Menu **Rekap Sambung** mencatat Infaq tiap jamaah per bulan lalu membaginya ke pos-pos (5% dari IR, Jatah, Jatah Pusat/Daerah/Desa, Mubalegh, Dana Kesehatan, dst.).
+1. **Pengurus** klik **Atur Kolom & Persen**: isi persen tiap kolom (semua mulai 0%, IR 5%), ganti nama, sembunyikan, atau **Tambah kolom** manual. Pilih persen dihitung dari *Jatah* (Infaq − 5% IR, bawaan) atau *Infaq penuh*.
+2. **Pengurus & KU** klik **Tambah Jamaah**: isi nama dan Infaq. Nilai tiap kolom terhitung otomatis; bila perlu isi angka manual di "Ubah nilai manual" (tampil biru).
+3. **Salin dari bulan lalu** membawa daftar nama jamaah ke bulan baru (Infaq 0).
+4. Total Infaq bulan itu **otomatis menjadi satu transaksi Pemasukan di Kas** ("Infaq Sambung ...", tanggal akhir bulan). Jangan ubah transaksi itu manual; akan ditimpa otomatis.
+5. Pengurus Masjid hanya bisa melihat. Tombol **Unduh Excel** menyimpan tabel (CSV).
+Pembagian ke pos **tidak** membuat transaksi Pengeluaran.
+Saat memperbarui: tempel `Rekap.gs` (baru) serta `Config.gs`, `Core.gs`, `Logika.gs` yang berubah, lalu Deploy → Kelola deployment → pensil → Versi baru. Tab baru terbuat otomatis, tidak perlu setup ulang.
+
 ## E. Pasang di HP (tanpa Play Store)
 
 Buka alamat situs di HP:

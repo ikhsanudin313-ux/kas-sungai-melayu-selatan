@@ -23,13 +23,14 @@
     return res;
   }
 
-  var BACA = { 'auth.boot': 1, 'trx.all': 1, 'user.list': 1, 'log.list': 1, 'bukti.get': 1, 'import.pindai': 1 };
+  var BACA = { 'auth.boot': 1, 'trx.all': 1, 'user.list': 1, 'log.list': 1, 'bukti.get': 1, 'import.pindai': 1, 'rekap.get': 1 };
   /* tulis → data yang harus diambil ulang (sisanya tetap hangat) */
   var INVALID = {
     'trx.add': ['trx.all', 'log.list'], 'trx.update': ['trx.all', 'log.list', 'bukti.get'], 'trx.delete': ['trx.all', 'log.list', 'bukti.get'],
     'kategori.save': ['auth.boot', 'trx.all', 'log.list'], 'kategori.toggle': ['auth.boot', 'log.list'], 'kategori.hapus': ['auth.boot', 'log.list'],
     'user.save': ['user.list', 'log.list'], 'user.toggle': ['user.list', 'log.list'], 'user.resetpin': ['user.list', 'log.list'],
-    'import.jalankan': ['trx.all', 'log.list'], 'bukti.upload': [], 'laporan.email': [], 'me.ganti_pin': ['log.list'], 'profil.save': ['auth.boot', 'log.list']
+    'import.jalankan': ['trx.all', 'log.list'],
+    'rekap.row.save': ['rekap.get', 'trx.all', 'log.list'], 'rekap.row.hapus': ['rekap.get', 'trx.all', 'log.list'], 'rekap.salin': ['rekap.get', 'log.list'], 'rekap.kolom.save': ['rekap.get', 'log.list'], 'rekap.kolom.hapus': ['rekap.get', 'log.list'], 'rekap.setelan': ['rekap.get', 'log.list'], 'bukti.upload': [], 'laporan.email': [], 'me.ganti_pin': ['log.list'], 'profil.save': ['auth.boot', 'log.list']
   };
 
   var Muat = {

@@ -247,3 +247,16 @@ label.lb{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
 .dl .it b,.dl .it span b{white-space:nowrap}
 @media (max-width:1200px){.cg.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.stat .v{font-size:clamp(16px,5.2vw,22px)}.stat .bub{width:34px;height:34px;flex:none}.stat>div:first-child{min-width:0}}
+@media (max-width:480px){.cg .stat .bub{display:none}.stat .v{font-size:clamp(13px,4.3vw,19px)!important}.card:has(>.stat){padding:14px!important}}
+.rkw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.rk{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content;font-size:14px}
+table.rk th,table.rk td{padding:10px 12px;border-bottom:1px solid var(--line,#e2e8f0);white-space:nowrap;background:var(--card,#fff)}
+table.rk th{font-size:12px;font-weight:700;color:var(--ink2);text-transform:none;background:var(--card2,#f1f5f9);position:sticky;top:0}
+table.rk .n{text-align:right;font-variant-numeric:tabular-nums}
+table.rk .pc{display:block;font-weight:500;color:var(--ink3,#64748b);font-size:11px}
+table.rk .no{width:40px;color:var(--ink2)}
+table.rk td.nm,table.rk th.nm{position:sticky;left:0;z-index:1;font-weight:600;min-width:150px;box-shadow:2px 0 0 var(--line,#e2e8f0)}
+table.rk td.ak{text-align:right}
+table.rk tr.tt td{font-weight:800;background:var(--card2,#f1f5f9);border-top:2px solid var(--line,#cbd5e1)}
+.mn{color:#1d4ed8;background:rgba(29,78,216,.1);border-radius:6px}
+[data-tema=gelap] .mn{color:#93c5fd;background:rgba(147,197,253,.12)}

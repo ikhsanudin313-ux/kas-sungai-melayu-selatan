@@ -5,7 +5,7 @@
   var MENU = {
     'dashboard': ['Dashboard', 'dashboard'], 'input': ['Input Transaksi', 'input'], 'transaksi': ['Daftar Transaksi', 'transaksi'],
     'laporan-harian': ['Laporan Harian', 'laporan-harian'], 'laporan-bulanan': ['Laporan Bulanan', 'laporan-bulanan'], 'statistik': ['Statistik', 'statistik'],
-    'impor': ['Impor Data', 'tabel'], 'pengguna': ['Kelola Pengguna', 'pengguna'], 'kategori': ['Kategori', 'kategori'], 'log': ['Log', 'log']
+    'impor': ['Impor Data', 'tabel'], 'rekap': ['Rekap Sambung', 'dompet'], 'pengguna': ['Kelola Pengguna', 'pengguna'], 'kategori': ['Kategori', 'kategori'], 'log': ['Log', 'log']
   };
   var S = { me: null, menu: [], kategori: [], profil: {}, hash: 0, namaApp: 'Kas Sungai Melayu Selatan' };
   window.S = S;

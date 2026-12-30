@@ -1,7 +1,7 @@
 /* Service worker — hanya menyimpan "cangkang" aplikasi (HTML/CSS/JS/ikon). Panggilan ke server Google TIDAK pernah disentuh. */
-var VERSI = '4f0ffb4c';
+var VERSI = '3332999b';
 var CACHE = 'kas-' + VERSI;
-var CANGKANG = ["./","css/style.min.css?v=4f0ffb4c","js/app.min.js?v=4f0ffb4c","js/config.js?v=4f0ffb4c","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/favicon.png"];
+var CANGKANG = ["./","css/style.min.css?v=3332999b","js/app.min.js?v=3332999b","js/config.js?v=3332999b","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/favicon.png"];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CANGKANG); }).then(function () { return self.skipWaiting(); }));
